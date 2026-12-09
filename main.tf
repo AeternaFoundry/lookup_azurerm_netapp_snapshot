@@ -6,5 +6,12 @@ data "azurerm_netapp_snapshot" "netapp_snapshot_lookup" {
   pool_name           = each.value.pool_name
   resource_group_name = each.value.resource_group_name
   volume_name         = each.value.volume_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
